@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase | Account, Orders &amp; Wishlist</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --primary: #b8926a;
+      --daraz-orange: #f85606;
+      --bg-light: #f5f5f7;
+      --border-color: #e5e5ea;
+      --error: #c94a4a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background-color: var(--bg-light); color: #1c1c1e; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 6%; background: white; border-bottom: 1px solid var(--border-color); gap: 16px; flex-wrap: wrap;
+    }
+    .logo { font-size: 24px; font-weight: 800; text-decoration: none; color: #1c1c1e; }
+    .logo span { color: var(--primary); }
+    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #636366; font-size: 14px; font-weight: 500; }
+    nav a.active-nav { color: var(--primary); font-weight: 600; }
+
+    .container { max-width: 1050px; margin: 44px auto; padding: 0 20px; }
+    .auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .dashboard-grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+    .card { background: white; padding: 30px; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 18px rgba(0,0,0,0.03); margin-bottom: 22px; }
+    h2 { margin-bottom: 8px; font-size: 20px; }
+    p { color: #636366; font-size: 14px; margin-bottom: 18px; }
+
+    input { width: 100%; padding: 12px; margin-bottom: 14px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; font-size: 14px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 14px; }
+    .btn-dark { background: var(--bg-dark); color: white; }
+    .btn-gold { background: var(--primary); color: white; }
+    .profile-avatar { width: 72px; height: 72px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; margin: 0 auto 14px; }
+    .logout-btn { background: none; border: 1px solid var(--error); color: var(--error); margin-top: 10px; }
+    .logout-btn:hover { background: var(--error); color: white; }
+
+    .order-row { border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .badge-confirmed { background: #eef9f1; color: #1e6b38; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
+    @media (max-width: 780px) { .auth-grid, .dashboard-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="product_details.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="account.html" class="active-nav">Account</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div id="auth-view" class="auth-grid">
+      <div class="card">
+        <h2>Sign In</h2>
+        <p>Access your existing ShopEase profile, orders, and wishlist.</p>
+        <form onsubmit="handleAuth(event, 'login')">
+          <input type="email" id="login-email" placeholder="Email Address" required />
+          <input type="password" placeholder="Password" required />
+          <button type="submit" class="btn btn-dark">Login to Account</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>New Member</h2>
+        <p>Create a profile to unlock shopping cart, coupons, and order tracking.</p>
+        <form onsubmit="handleAuth(event, 'register')">
+          <input type="text" id="reg-name" placeholder="Full Name" required />
+          <input type="email" id="reg-email" placeholder="Email Address" required />
+          <input type="password" placeholder="Create Password" required />
+          <button type="submit" class="btn btn-gold">Create My Profile</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="profile-view" class="dashboard-grid" style="display:none;">
+      <div class="card" style="text-align:center;">
+        <div class="profile-avatar" id="avatar-initial">K</div>
+        <h2 id="welcome-name">Welcome Back!</h2>
+        <p id="user-email-display"></p>
+        <button type="button" class="btn btn-gold" onclick="window.location.href='categories.html'">Shop Collections</button>
+        <button type="button" class="btn logout-btn" onclick="logout()">Logout</button>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>My Order History</h2>
+          <p>Recent confirmed orders placed on ShopEase Pakistan.</p>
+          <div id="orders-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function renderOrders() {
+      const listEl = document.getElementById("orders-list");
+      const orders = getOrderHistory();
+      listEl.innerHTML = "";
+
+      if (orders.length === 0) {
+        listEl.innerHTML = `<p style="color:#636366; font-size:14px;">No orders placed yet. Add items to your cart and confirm an order to see it here.</p>`;
+        return;
+      }
+
+      orders.forEach((o) => {
+        const row = document.createElement("div");
+        row.className = "order-row";
+        row.innerHTML = `
+          <div>
+            <strong>Order #${o.orderId}</strong> · <span style="font-size:13px; color:#636366;">${o.date}</span>
+            <div style="font-size:13px; color:#636366; margin-top:4px;">${o.itemsCount} item(s) · ${o.city} (${o.payment})</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800; color:var(--daraz-orange);">${formatPKR(o.total)}</div>
+            <span class="badge-confirmed">Confirmed</span>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function initAccountPage() {
+      const user = getCurrentUser();
+      const authView = document.getElementById("auth-view");
+      const profileView = document.getElementById("profile-view");
+
+      if (user) {
+        authView.style.display = "none";
+        profileView.style.display = "grid";
+        document.getElementById("welcome-name").textContent = user.name;
+        document.getElementById("user-email-display").textContent = user.email;
+        document.getElementById("avatar-initial").textContent = (user.name.trim()[0] || "K").toUpperCase();
+        renderOrders();
+      } else {
+        authView.style.display = "grid";
+        profileView.style.display = "none";
+      }
+    }
+
+    function handleAuth(event, type) {
+      event.preventDefault();
+      let userData;
+
+      if (type === "register") {
+        userData = {
+          name: document.getElementById("reg-name").value.trim(),
+          email: document.getElementById("reg-email").value.trim(),
+          isLoggedIn: true
+        };
+      } else {
+        const email = document.getElementById("login-email").value.trim();
+        userData = {
+          name: email.split("@")[0] || "Member",
+          email,
+          isLoggedIn: true
+        };
+      }
+
+      localStorage.setItem("shopEaseUser", JSON.stringify(userData));
+      syncUserBadge();
+      initAccountPage();
+    }
+
+    function logout() {
+      localStorage.removeItem("shopEaseUser");
+      syncUserBadge();
+      initAccountPage();
+    }
+
+    document.addEventListener("DOMContentLoaded", initAccountPage);
+  </script>
+</body>
+</html>

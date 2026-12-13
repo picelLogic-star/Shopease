@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase | Editorial &amp; Insights</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --primary: #b8926a;
+      --primary-hover: #9e7a55;
+      --text-main: #1c1c1e;
+      --text-muted: #636366;
+      --bg-light: #fbfbfd;
+      --border-color: #e5e5ea;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 6%; background: white; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03); border-bottom: 1px solid var(--border-color); gap: 16px; flex-wrap: wrap;
+    }
+    .logo { font-size: 24px; font-weight: bold; text-decoration: none; color: var(--text-main); }
+    .logo span { color: var(--primary); }
+    nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 14px; }
+    nav a:hover, nav a.active-nav { color: var(--primary); }
+
+    .blog-hero { padding: 72px 6%; background: white; text-align: center; border-bottom: 1px solid var(--border-color); }
+    .blog-hero h1 { font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -1px; margin-bottom: 12px; }
+    .blog-hero p { color: var(--text-muted); font-size: 17px; max-width: 600px; margin: 0 auto; }
+
+    .featured-wrapper { padding: 40px 6%; max-width: 1400px; margin: 0 auto; }
+    .featured-card {
+      display: grid; grid-template-columns: 1.2fr 1fr; background: white;
+      border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); min-height: 400px;
+    }
+    .featured-img { min-height: 280px; background: url('https://images.unsplash.com/photo-1491933382434-500287f9b54b?w=1000') center/cover; }
+    .featured-content { padding: 44px; display: flex; flex-direction: column; justify-content: center; }
+
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 36px; padding: 40px 6% 60px; max-width: 1400px; margin: 0 auto; }
+    .post-img { width: 100%; height: 230px; border-radius: 12px; object-fit: cover; margin-bottom: 16px; background: #e5e5ea; }
+    .tag { color: var(--primary); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+    .post-title { font-size: 21px; margin-bottom: 10px; line-height: 1.3; }
+    .post-excerpt { color: var(--text-muted); font-size: 15px; margin-bottom: 14px; }
+    .post-meta { font-size: 13px; color: #8e8e93; }
+
+    .newsletter { margin: 40px 6% 70px; background: var(--bg-dark); color: white; padding: 60px 28px; border-radius: 24px; text-align: center; }
+    .newsletter input { padding: 14px 22px; width: 290px; max-width: 100%; border-radius: 50px; border: none; margin: 0 8px 12px; }
+    .btn-sub { padding: 14px 32px; background: var(--primary); color: white; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 900px) { .featured-card { grid-template-columns: 1fr; } }
+    footer { background: #1c1c1e; color: #aeaeae; text-align: center; padding: 36px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="product_details.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+      <a href="blog.html" class="active-nav">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <span data-user-label style="font-size:12px; color:var(--primary); font-weight:600;"></span>
+  </header>
+
+  <section class="blog-hero">
+    <span class="tag">The ShopEase Journal</span>
+    <h1>Insights for Modern Living</h1>
+    <p>Practical notes on workspace setup, everyday essentials, and thoughtful curation.</p>
+  </section>
+
+  <div class="featured-wrapper">
+    <div class="featured-card">
+      <div class="featured-img"></div>
+      <div class="featured-content">
+        <span class="tag">Featured Article</span>
+        <h2 style="font-size: 28px; margin-bottom: 12px;">Calm, Functional Spaces in 2026</h2>
+        <p class="post-excerpt">How clean layouts, durable materials, and fewer unnecessary items improve daily focus at home and work.</p>
+        <div class="post-meta">By Kashaf Zahra · 6 Min Read</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="blog-grid">
+    <article class="post-card">
+      <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=600" alt="Audio Gear" class="post-img" />
+      <span class="tag">Technology</span>
+      <h3 class="post-title">Choosing Wireless Audio for Focus</h3>
+      <p class="post-excerpt">Battery life, comfort over long hours, and clear call quality matter most for daily use.</p>
+      <div class="post-meta">May 24, 2026 · 5 Min Read</div>
+    </article>
+
+    <article class="post-card">
+      <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?w=600" alt="Workspace" class="post-img" />
+      <span class="tag">Workspace</span>
+      <h3 class="post-title">Setting Up a Clean Study &amp; Work Desk</h3>
+      <p class="post-excerpt">Simple lighting, a sturdy desk, and organized stationery keep distractions low.</p>
+      <div class="post-meta">May 20, 2026 · 6 Min Read</div>
+    </article>
+
+    <article class="post-card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Timepieces" class="post-img" />
+      <span class="tag">Lifestyle</span>
+      <h3 class="post-title">Timeless Watches &amp; Everyday Accessories</h3>
+      <p class="post-excerpt">Classic dials and leather straps pair easily with casual and formal outfits.</p>
+      <div class="post-meta">May 15, 2026 · 4 Min Read</div>
+    </article>
+  </main>
+
+  <section class="newsletter">
+    <h2 style="font-size: 28px; margin-bottom: 8px;">Join the ShopEase Notes</h2>
+    <p style="margin-bottom: 24px; opacity: 0.8;">Get updates on new category drops and seasonal picks.</p>
+    <form id="newsletter-form">
+      <input type="email" id="newsletter-email" placeholder="Enter your email address" required />
+      <button type="submit" class="btn-sub">Subscribe</button>
+    </form>
+    <p id="newsletter-msg" style="margin-top: 12px; color: #e6dfd7; font-size: 14px;"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 ShopEase. Created by Kashaf Zahra.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("newsletter-email").value.trim();
+      document.getElementById("newsletter-msg").textContent = `Subscribed ${email} for ShopEase updates.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curated Collections | ShopEase (PKR)</title>
+  <style>
+    :root {
+      --brand-dark: #111111;
+      --brand-light: #f5f5f7;
+      --accent: #b8926a;
+      --daraz-orange: #f85606;
+      --accent-red: #c94a4a;
+      --text-dark: #19191b;
+      --text-muted: #66666e;
+      --border: #eaebed;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--brand-light); color: var(--text-dark); overflow-x: hidden; line-height: 1.6; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 6%; background: white; position: sticky; top: 0; z-index: 1000;
+      border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap;
+    }
+    .logo { font-size: 24px; font-weight: 800; text-decoration: none; color: var(--brand-dark); }
+    .logo span { color: var(--accent); }
+    nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 14px; }
+    nav a:hover, nav a.active-nav { color: var(--brand-dark); font-weight: 600; }
+
+    .nav-meta { display: flex; gap: 12px; align-items: center; }
+    .btn-pill {
+      text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 18px;
+      border-radius: 50px; transition: all 0.25s ease; cursor: pointer;
+    }
+    .btn-pill.outline { border: 1px solid var(--border); color: var(--text-dark); background: transparent; }
+    .btn-pill.solid { background: var(--brand-dark); color: white; border: none; }
+    .btn-pill.solid:hover { background: var(--accent); }
+    #cart-count { background: var(--accent-red); color: white; border-radius: 50%; padding: 2px 7px; font-size: 11px; margin-left: 5px; }
+
+    .filter-wrapper { background: white; border-bottom: 1px solid var(--border); padding: 14px 6%; position: sticky; top: 68px; z-index: 900; }
+    .filter-container { display: flex; gap: 10px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .filter-container::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      background: var(--brand-light); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 8px 18px; border-radius: 40px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active-filter { background: var(--brand-dark); color: white; border-color: var(--brand-dark); }
+
+    .page-header { padding: 36px 6% 24px; max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .page-header h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; color: var(--brand-dark); }
+    .page-header p { color: var(--text-muted); font-size: 14px; }
+
+    .page-view { padding: 0 6% 80px; max-width: 1400px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 22px; }
+    .card {
+      background: white; border: 1px solid #ececef; border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column; transition: all 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.07); }
+    .img-container { width: 100%; height: 245px; overflow: hidden; background: #f2f2f5; cursor: pointer; position: relative; }
+    .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
+    .card:hover .img-container img { transform: scale(1.04); }
+    .badge-deal { position: absolute; top: 10px; left: 10px; background: var(--accent-red); color: white; padding: 3px 8px; font-size: 11px; font-weight: 700; border-radius: 4px; z-index: 10; }
+    .card-details { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .category-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent); font-weight: 700; margin-bottom: 5px; display: block; }
+    .card h3 { font-size: 15px; font-weight: 600; color: var(--brand-dark); margin-bottom: 8px; cursor: pointer; line-height: 1.35; }
+    .price { font-size: 17px; font-weight: 700; color: var(--daraz-orange); }
+    .old-price { font-size: 12px; text-decoration: line-through; color: var(--text-muted); margin-left: 6px; }
+    .rating-line { font-size: 12px; color: #f59e0b; margin-top: 4px; font-weight: 600; }
+    .btn-add {
+      background: var(--brand-dark); color: white; border: none; padding: 11px;
+      width: calc(100% - 32px); margin: 0 auto 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+    }
+    .btn-add:hover { background: var(--accent); }
+
+    .cart-sidebar {
+      position: fixed; top: 0; right: -420px; width: 400px; max-width: 100%; height: 100%;
+      background: white; box-shadow: -10px 0 40px rgba(0,0,0,0.08);
+      transition: right 0.35s ease; z-index: 2000; padding: 32px; display: flex; flex-direction: column;
+    }
+    .cart-sidebar.active { right: 0; }
+    #site-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.28); display: none; z-index: 1900; backdrop-filter: blur(3px); }
+    #site-overlay.active { display: block; }
+
+    #auth-guard-modal {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 90%; max-width: 400px; background: white; border-radius: 16px; padding: 34px;
+      z-index: 2010; visibility: hidden; opacity: 0; transition: 0.25s; text-align: center; box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    }
+    #auth-guard-modal.visible { visibility: visible; opacity: 1; }
+    .btn-modal-primary { display: block; background: var(--brand-dark); color: white; padding: 12px; border-radius: 8px; text-decoration: none; margin-bottom: 10px; font-weight: 600; }
+
+    footer { background-color: var(--brand-dark); color: #aeaeae; text-align: center; padding: 34px 6%; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="categories.html" class="active-nav">Categories</a>
+      <a href="product_details.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="account.html">Account</a>
+    </nav>
+    <div class="nav-meta">
+      <a href="account.html" class="btn-pill outline">Account</a>
+      <button type="button" class="btn-pill solid" onclick="toggleCartDrawer()">Cart <span id="cart-count" data-cart-count>0</span></button>
+    </div>
+  </header>
+
+  <div class="filter-wrapper">
+    <div class="filter-container" id="filters-container"></div>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1 id="cat-title">Our Collections</h1>
+      <p id="cat-count-label">Showing all products with PKR pricing</p>
+    </div>
+  </div>
+
+  <main class="page-view">
+    <div class="grid" id="category-grid"></div>
+  </main>
+
+  <div id="site-overlay" onclick="closeSiteOverlays()"></div>
+
+  <div id="auth-guard-modal">
+    <div style="font-size: 38px;">🔐</div>
+    <h3 style="margin-top: 10px;">Sign In Required</h3>
+    <p style="color: var(--text-muted); margin: 12px 0 22px; font-size: 14px;">Please sign in to your ShopEase account to add items to your bag.</p>
+    <a href="account.html" class="btn-modal-primary">Go to Account / Sign In</a>
+    <button type="button" onclick="closeSiteOverlays()" style="background:none; border:none; cursor:pointer; color: var(--text-muted); font-size: 13px;">Cancel</button>
+  </div>
+
+  <aside id="cart-sidebar" class="cart-sidebar">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:14px;">
+      <h3 style="font-size: 20px;">Shopping Bag</h3>
+      <button type="button" onclick="closeSiteOverlays()" style="background:none; border:none; cursor:pointer; font-size:20px; color:var(--text-muted);">✕</button>
+    </div>
+    <div id="drawer-cart-items" style="flex-grow:1; overflow-y:auto;"></div>
+    <div style="border-top:1px solid var(--border); padding-top:20px; margin-top:14px;">
+      <p style="display:flex; justify-content:space-between; font-weight:600; font-size:15px;">
+        <span>Subtotal:</span>
+        <span id="drawer-cart-total">PKR 0</span>
+      </p>
+      <button type="button" style="margin-top:16px; background:var(--brand-dark); color:white; border:none; padding:14px; border-radius:10px; width:100%; font-weight:600; cursor:pointer;" onclick="location.href='cart.html'">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <footer>
+    <p>&copy; 2026 ShopEase Pakistan. Created &amp; Developed by Kashaf Zahra.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let activeCategory = "All Products";
+
+    function setupFilters() {
+      const container = document.getElementById("filters-container");
+      container.innerHTML = "";
+
+      TARGETED_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (cat === activeCategory ? " active-filter" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active-filter"));
+          btn.classList.add("active-filter");
+          renderCategoryGrid();
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCategoryGrid() {
+      const container = document.getElementById("category-grid");
+      const titleEl = document.getElementById("cat-title");
+      const countEl = document.getElementById("cat-count-label");
+      const filtered = activeCategory === "All Products"
+        ? SHOP_CATALOG
+        : SHOP_CATALOG.filter((p) => p.category === activeCategory);
+
+      titleEl.textContent = activeCategory === "All Products" ? "All Collections" : activeCategory;
+      countEl.textContent = `${filtered.length} products available in PKR`;
+      container.innerHTML = "";
+
+      filtered.forEach((product) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const imgBox = document.createElement("div");
+        imgBox.className = "img-container";
+        imgBox.addEventListener("click", () => goToProductDetails(product.id));
+
+        if (product.deal) {
+          const badge = document.createElement("span");
+          badge.className = "badge-deal";
+          badge.textContent = "SALE";
+          imgBox.appendChild(badge);
+        }
+
+        const img = document.createElement("img");
+        applySafeImage(img, product.image, product.name, product.category);
+        imgBox.appendChild(img);
+
+        const details = document.createElement("div");
+        details.className = "card-details";
+
+        const topWrap = document.createElement("div");
+        const catSpan = document.createElement("span");
+        catSpan.className = "category-label";
+        catSpan.textContent = product.category;
+
+        const nameEl = document.createElement("h3");
+        nameEl.textContent = product.name;
+        nameEl.addEventListener("click", () => goToProductDetails(product.id));
+        topWrap.append(catSpan, nameEl);
+
+        const bottomWrap = document.createElement("div");
+        const priceEl = document.createElement("span");
+        priceEl.className = "price";
+        priceEl.textContent = formatPKR(product.price);
+        bottomWrap.appendChild(priceEl);
+
+        if (product.oldPrice) {
+          const oldEl = document.createElement("span");
+          oldEl.className = "old-price";
+          oldEl.textContent = formatPKR(product.oldPrice);
+          bottomWrap.appendChild(oldEl);
+        }
+
+        const ratingEl = document.createElement("div");
+        ratingEl.className = "rating-line";
+        ratingEl.textContent = `★ ${product.rating || "4.8 (70)"}`;
+        bottomWrap.appendChild(ratingEl);
+
+        details.append(topWrap, bottomWrap);
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn-add";
+        addBtn.textContent = "Add to Cart";
+        addBtn.addEventListener("click", () => addProductToCart(product.id, 1));
+
+        card.append(imgBox, details, addBtn);
+        container.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const requestedType = params.get("type");
+      if (requestedType && TARGETED_CATEGORIES.includes(requestedType)) {
+        activeCategory = requestedType;
+      }
+      setupFilters();
+      renderCategoryGrid();
+    });
+  </script>
+</body>
+</html>

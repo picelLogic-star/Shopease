@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase | Online Shopping in Pakistan (PKR)</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --primary: #b8926a;
+      --primary-hover: #9e7a55;
+      --daraz-orange: #f85606;
+      --text-main: #1c1c1e;
+      --text-muted: #636366;
+      --bg-light: #f5f5f7;
+      --accent-red: #c94a4a;
+      --border-color: #e5e5ea;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+
+    header {
+      background: white; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05); border-bottom: 1px solid var(--border-color);
+    }
+    .header-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 6%; gap: 18px; flex-wrap: wrap;
+    }
+    .logo { font-size: 26px; font-weight: 800; text-decoration: none; color: var(--text-main); letter-spacing: -0.5px; }
+    .logo span { color: var(--primary); }
+
+    .header-search {
+      flex: 1; min-width: 240px; max-width: 540px; display: flex;
+      background: #f2f2f5; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);
+    }
+    .header-search input {
+      flex: 1; border: none; background: transparent; padding: 10px 14px; font-size: 14px; outline: none;
+    }
+    .header-search button {
+      background: var(--primary); color: white; border: none; padding: 0 18px; font-weight: 600; cursor: pointer;
+    }
+
+    nav {
+      display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+      padding: 10px 6%; background: #fafafa; border-top: 1px solid #f0f0f2;
+    }
+    nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 13px; transition: color 0.2s; }
+    nav a:hover, nav a.active-nav { color: var(--primary); font-weight: 600; }
+
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    #cart-btn { font-size: 20px; cursor: pointer; position: relative; background: none; border: none; }
+    #cart-count {
+      position: absolute; top: -6px; right: -10px; background: var(--accent-red);
+      color: white; border-radius: 50%; padding: 2px 6px; font-size: 11px; font-weight: bold;
+    }
+
+    .page-view { padding: 28px 6% 50px; min-height: 80vh; max-width: 1400px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(rgba(18,18,18,0.48), rgba(18,18,18,0.55)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80') center/cover;
+      min-height: 330px; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; color: white; text-align: center; border-radius: 14px; margin-bottom: 36px; padding: 24px;
+    }
+    .hero h1 { font-size: clamp(26px, 4vw, 40px); margin-bottom: 12px; font-weight: 700; }
+    .hero p { font-size: 15px; margin-bottom: 22px; max-width: 620px; opacity: 0.95; }
+    .hero .btn-shop { background: var(--primary); color: white; padding: 12px 28px; font-size: 14px; border-radius: 6px; font-weight: 700; transition: 0.3s; text-decoration: none; }
+    .hero .btn-shop:hover { background: var(--primary-hover); }
+
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin: 32px 0 18px; flex-wrap: wrap; gap: 10px; }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--text-main); }
+    .view-all-link { color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 600; }
+
+    .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 36px; }
+    .category-card {
+      position: relative; height: 170px; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); transition: transform 0.25s; text-decoration: none; display: block; background: #e5e5ea;
+    }
+    .category-card:hover { transform: translateY(-4px); }
+    .category-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .category-overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: white;
+    }
+    .category-overlay strong { font-size: 18px; }
+    .category-overlay span { font-size: 12px; opacity: 0.85; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 22px; }
+    .card {
+      background: white; border-radius: 10px; overflow: hidden; padding-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04); border: 1px solid #ececef;
+      transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
+    .img-container { position: relative; width: 100%; height: 230px; background: #f2f2f5; overflow: hidden; cursor: pointer; }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-deal { position: absolute; top: 10px; left: 10px; background: var(--accent-red); color: white; padding: 3px 8px; font-size: 11px; font-weight: 700; border-radius: 4px; z-index: 10; }
+
+    .card-details { padding: 14px 16px 0 16px; text-align: left; flex-grow: 1; }
+    .card h3 { font-size: 15px; margin-bottom: 6px; color: var(--text-main); cursor: pointer; line-height: 1.35; }
+    .card .category-label { font-size: 10px; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; display: block; }
+    .card .price-container { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .card .price { font-size: 17px; font-weight: 700; color: var(--daraz-orange); }
+    .card .old-price { font-size: 12px; text-decoration: line-through; color: var(--text-muted); }
+    .rating-line { font-size: 12px; color: #f59e0b; margin-top: 4px; font-weight: 600; }
+
+    .btn-add {
+      background: var(--bg-dark); color: white; border: none; padding: 10px;
+      cursor: pointer; margin: 14px 16px 0 16px; border-radius: 6px; font-weight: 600; font-size: 13px; transition: 0.25s;
+    }
+    .btn-add:hover { background: var(--primary); }
+
+    .cart-sidebar {
+      position: fixed; top: 0; right: -400px; width: 370px; max-width: 100%; height: 100%;
+      background: white; box-shadow: -5px 0 20px rgba(0,0,0,0.12);
+      transition: right 0.35s ease; z-index: 1000; padding: 26px; display: flex; flex-direction: column;
+    }
+    .cart-sidebar.active { right: 0; }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 14px; }
+    .cart-close { font-size: 22px; cursor: pointer; background: none; border: none; color: var(--text-muted); }
+
+    .drawer-footer { border-top: 2px solid var(--border-color); padding-top: 18px; margin-top: 12px; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: bold; margin-bottom: 14px; }
+    .btn-checkout { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; cursor: pointer; font-weight: bold; border-radius: 6px; font-size: 15px; }
+
+    #site-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.42); display: none; z-index: 990; backdrop-filter: blur(2px); }
+    #site-overlay.active { display: block; }
+
+    #auth-guard-modal {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 90%; max-width: 400px; background: white; border-radius: 14px; padding: 34px;
+      z-index: 1010; visibility: hidden; opacity: 0; transition: 0.25s; text-align: center; box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    }
+    #auth-guard-modal.visible { visibility: visible; opacity: 1; }
+    .btn-modal-primary { display: block; background: var(--bg-dark); color: white; padding: 12px; border-radius: 8px; text-decoration: none; margin-bottom: 10px; font-weight: 600; }
+
+    footer { background: #1c1c1e; color: #aeaeae; text-align: center; padding: 30px; margin-top: 60px; font-size: 14px; border-top: 4px solid var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <a href="index.html" class="logo">Shop<span>Ease</span></a>
+      <form class="header-search" onsubmit="handleHomeSearch(event)">
+        <input type="text" id="home-search-input" placeholder="Search in ShopEase (Lawn Suits, Frocks, Watches, Electronics...)" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <span data-user-label style="font-size:12px; color:var(--primary); font-weight:600;"></span>
+        <button id="cart-btn" type="button" onclick="toggleCartDrawer()" aria-label="Open Cart">
+          🛒 <span id="cart-count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html" class="active-nav">Home</a>
+      <a href="categories.html">Categories (20)</a>
+      <a href="product_details.html">All Products</a>
+      <a href="about.html">About Us</a>
+      <a href="cart.html">Cart</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="account.html">Account</a>
+    </nav>
+  </header>
+
+  <div id="site-overlay" onclick="closeSiteOverlays()"></div>
+
+  <div id="auth-guard-modal">
+    <div style="font-size: 38px;">🔐</div>
+    <h3 style="margin-top: 10px;">Sign In Required</h3>
+    <p style="color: var(--text-muted); margin: 12px 0 22px; font-size: 14px;">Please sign in to your ShopEase account to add items to your bag.</p>
+    <a href="account.html" class="btn-modal-primary">Go to Account / Sign In</a>
+    <button type="button" onclick="closeSiteOverlays()" style="background:none; border:none; cursor:pointer; color: var(--text-muted); font-size: 13px;">Cancel</button>
+  </div>
+
+  <aside id="cart-sidebar" class="cart-sidebar" aria-label="Shopping Bag">
+    <div class="cart-header">
+      <h3>Shopping Bag</h3>
+      <button type="button" class="cart-close" onclick="closeSiteOverlays()">✕</button>
+    </div>
+    <div id="drawer-cart-items" style="flex-grow:1; overflow-y:auto;"></div>
+    <div class="drawer-footer">
+      <div class="summary-total">
+        <span>Subtotal:</span>
+        <span id="drawer-cart-total">PKR 0</span>
+      </div>
+      <button type="button" class="btn-checkout" onclick="location.href='cart.html'">View Full Bag &amp; Checkout</button>
+    </div>
+  </aside>
+
+  <main class="page-view">
+    <section class="hero">
+      <h1>Pakistan's Curated Lifestyle &amp; Fashion Store</h1>
+      <p>Shop Pakistani Lawn Shalwar Kameez, Summer Frocks, Electronics, Watches, and Home Essentials .</p>
+      <a href="categories.html" class="btn-shop">Browse All 20 Categories</a>
+    </section>
+
+    <div class="section-header">
+      <h2 class="section-title">Featured Categories</h2>
+      <a href="categories.html" class="view-all-link">View All 20 Categories &rarr;</a>
+    </div>
+    <div class="categories-grid">
+      <a href="categories.html?type=Girls%20Summer%20Collection" class="category-card">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Girls Summer Collection" />
+        <div class="category-overlay">
+          <strong>Girls Summer Lawn</strong>
+          <span>Shalwar Kameez &amp; Frocks</span>
+        </div>
+      </a>
+      <a href="categories.html?type=Electronics" class="category-card">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Electronics" />
+        <div class="category-overlay">
+          <strong>Electronics</strong>
+          <span>Headsets, Displays &amp; Tech</span>
+        </div>
+      </a>
+      <a href="categories.html?type=Timepieces" class="category-card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Timepieces" />
+        <div class="category-overlay">
+          <strong>Timepieces</strong>
+          <span>Classic &amp; Chronograph Watches</span>
+        </div>
+      </a>
+      <a href="categories.html?type=Furniture" class="category-card">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80" alt="Furniture" />
+        <div class="category-overlay">
+          <strong>Furniture</strong>
+          <span>Modern Home &amp; Office</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title">Flash Deals &amp; Just For You</h2>
+      <a href="product_details.html" class="view-all-link">Shop All Products &rarr;</a>
+    </div>
+    <div class="grid" id="featured-products-container"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ShopEase Pakistan. Created &amp; Developed by Kashaf Zahra.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const FEATURED_IDS = [101, 102, 104, 301, 1402, 1208, 701, 1001];
+
+    function handleHomeSearch(event) {
+      event.preventDefault();
+      const q = document.getElementById("home-search-input").value.trim();
+      window.location.href = q
+        ? `product_details.html?q=${encodeURIComponent(q)}`
+        : "product_details.html";
+    }
+
+    function renderFeaturedGrid() {
+      const container = document.getElementById("featured-products-container");
+      const items = SHOP_CATALOG.filter((p) => FEATURED_IDS.includes(p.id));
+      container.innerHTML = "";
+
+      items.forEach((product) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const imgBox = document.createElement("div");
+        imgBox.className = "img-container";
+        imgBox.addEventListener("click", () => goToProductDetails(product.id));
+
+        if (product.deal) {
+          const badge = document.createElement("span");
+          badge.className = "badge-deal";
+          badge.textContent = "SALE";
+          imgBox.appendChild(badge);
+        }
+
+        const img = document.createElement("img");
+        applySafeImage(img, product.image, product.name, product.category);
+        imgBox.appendChild(img);
+
+        const details = document.createElement("div");
+        details.className = "card-details";
+
+        const catLabel = document.createElement("span");
+        catLabel.className = "category-label";
+        catLabel.textContent = product.category;
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+        title.addEventListener("click", () => goToProductDetails(product.id));
+
+        const priceWrap = document.createElement("div");
+        priceWrap.className = "price-container";
+
+        const priceEl = document.createElement("span");
+        priceEl.className = "price";
+        priceEl.textContent = formatPKR(product.price);
+        priceWrap.appendChild(priceEl);
+
+        if (product.oldPrice) {
+          const oldEl = document.createElement("span");
+          oldEl.className = "old-price";
+          oldEl.textContent = formatPKR(product.oldPrice);
+          priceWrap.appendChild(oldEl);
+        }
+
+        const ratingEl = document.createElement("div");
+        ratingEl.className = "rating-line";
+        ratingEl.textContent = `★ ${product.rating || "4.8 (65)"}`;
+
+        details.append(catLabel, title, priceWrap, ratingEl);
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn-add";
+        addBtn.textContent = "Add to Cart";
+        addBtn.addEventListener("click", () => addProductToCart(product.id, 1));
+
+        card.append(imgBox, details, addBtn);
+        container.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", renderFeaturedGrid);
+  </script>
+</body>
+</html>

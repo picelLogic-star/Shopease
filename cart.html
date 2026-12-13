@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase | Checkout &amp; Shopping Bag (PKR)</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --primary: #b8926a;
+      --daraz-orange: #f85606;
+      --text-main: #1c1c1e;
+      --text-muted: #636366;
+      --bg-light: #f5f5f7;
+      --accent-red: #c94a4a;
+      --border-color: #e5e5ea;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 6%; background: white; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03); border-bottom: 1px solid var(--border-color); gap: 16px; flex-wrap: wrap;
+    }
+    .logo { font-size: 24px; font-weight: 800; text-decoration: none; color: var(--text-main); }
+    .logo span { color: var(--primary); }
+    nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 14px; }
+    nav a:hover, nav a.active-nav { color: var(--primary); font-weight: 600; }
+
+    .cart-wrapper { max-width: 1200px; margin: 0 auto; padding: 40px 6%; min-height: 75vh; }
+    .page-title { font-size: 30px; font-weight: 700; margin-bottom: 20px; }
+
+    .buyer-banner {
+      background: white; border: 1px solid var(--border-color); border-radius: 12px;
+      padding: 14px 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px;
+    }
+
+    .cart-layout { display: grid; grid-template-columns: 1.65fr 1.1fr; gap: 30px; align-items: start; }
+    .cart-items-container { background: white; border-radius: 16px; border: 1px solid var(--border-color); padding: 0 24px; }
+    .cart-item { display: flex; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--border-color); align-items: center; flex-wrap: wrap; }
+    .cart-item:last-child { border-bottom: none; }
+    .item-img-box { width: 88px; height: 88px; background: #f5f5f7; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+    .item-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .item-details { flex-grow: 1; }
+    .item-category { font-size: 10px; text-transform: uppercase; color: var(--primary); font-weight: 700; letter-spacing: 1px; }
+    .item-name { font-size: 16px; font-weight: 600; margin: 2px 0; }
+    .item-price { font-weight: 700; font-size: 14px; color: var(--daraz-orange); }
+
+    .qty-controls { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-color); background: #f5f5f7; cursor: pointer; font-weight: bold; }
+    .btn-remove { background: #fff1f1; color: var(--accent-red); border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; margin-left: 8px; }
+
+    .summary-card { background: white; border-radius: 16px; border: 1px solid var(--border-color); padding: 26px; position: sticky; top: 86px; }
+    .summary-title { font-size: 19px; margin-bottom: 16px; font-weight: 700; }
+    .summary-line { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: var(--text-muted); }
+    .summary-total { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--bg-light); font-size: 19px; font-weight: 800; color: var(--text-main); }
+
+    .promo-row { display: flex; gap: 8px; margin: 14px 0; }
+    .promo-row input, .checkout-input {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; outline: none;
+    }
+    .checkout-input { margin-bottom: 10px; }
+    .btn-apply { background: var(--primary); color: white; border: none; padding: 0 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
+
+    .btn-checkout { width: 100%; background: var(--bg-dark); color: white; border: none; padding: 15px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 14px; transition: 0.25s; }
+    .btn-checkout:hover { background: var(--primary); }
+
+    .empty-state { text-align: center; padding: 70px 20px; background: white; border-radius: 18px; border: 1px solid var(--border-color); }
+    .status-box { margin-bottom: 18px; padding: 14px 18px; border-radius: 10px; font-size: 14px; display: none; font-weight: 500; }
+    footer { background: #1c1c1e; color: #aeaeae; text-align: center; padding: 32px; margin-top: 70px; }
+
+    @media (max-width: 900px) { .cart-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="product_details.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="cart.html" class="active-nav">Cart (<span data-cart-count>0</span>)</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="account.html">Account</a>
+    </nav>
+  </header>
+
+  <main class="cart-wrapper">
+    <h1 class="page-title">Shopping Bag &amp; Checkout</h1>
+    <div class="buyer-banner" id="buyer-info-banner"></div>
+    <div id="checkout-status" class="status-box"></div>
+    <div id="cart-engine"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ShopEase Pakistan. Created &amp; Developed by Kashaf Zahra.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let appliedDiscountRate = 0;
+    let appliedPromoLabel = "";
+
+    function renderBuyerBanner() {
+      const banner = document.getElementById("buyer-info-banner");
+      const user = getCurrentUser();
+      banner.innerHTML = "";
+
+      const left = document.createElement("span");
+      left.textContent = user
+        ? `Signed in as ${user.name} (${user.email})`
+        : "Sign in required to place an order.";
+
+      const link = document.createElement("a");
+      link.href = "account.html";
+      link.style.cssText = "color:var(--primary); font-weight:600; text-decoration:none;";
+      link.textContent = user ? "View Order History & Profile" : "Sign In / Register";
+
+      banner.append(left, link);
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById("promo-input").value.trim().toUpperCase();
+      if (code === "KASHA10") {
+        appliedDiscountRate = 0.10;
+        appliedPromoLabel = "KASHA10 (10% OFF)";
+        showToast("Promo KASHA10 applied — 10% OFF!");
+      } else if (code === "WELCOME15") {
+        appliedDiscountRate = 0.15;
+        appliedPromoLabel = "WELCOME15 (15% OFF)";
+        showToast("Promo WELCOME15 applied — 15% OFF!");
+      } else {
+        appliedDiscountRate = 0;
+        appliedPromoLabel = "";
+        showToast("Try code KASHA10 or WELCOME15");
+      }
+      renderFullCart();
+    }
+
+    function changeQty(index, delta) {
+      const cart = getCart();
+      if (!cart[index]) return;
+      const nextQty = (Number(cart[index].qty) || 1) + delta;
+      if (nextQty <= 0) {
+        cart.splice(index, 1);
+      } else {
+        cart[index].qty = nextQty;
+      }
+      saveCart(cart);
+      renderFullCart();
+    }
+
+    function removeCartItem(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+      renderFullCart();
+    }
+
+    function renderFullCart() {
+      renderBuyerBanner();
+      const cart = getCart();
+      const container = document.getElementById("cart-engine");
+      syncCartBadge();
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:48px; margin-bottom:12px;">🛒</div>
+            <h2>Your bag is empty</h2>
+            <p style="color:#636366; margin-top:6px;">Browse collections or view your past orders in Account.</p>
+            <div style="margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <a href="categories.html" style="background:var(--primary); color:white; padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:600;">Browse Collections</a>
+              <a href="account.html" style="border:1px solid var(--border-color); color:var(--text-main); padding:12px 24px; text-decoration:none; border-radius:8px; font-weight:600;">View My Orders</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const subtotal = getCartSubtotal(cart);
+      const discount = Math.round(subtotal * appliedDiscountRate);
+      const afterDiscount = subtotal - discount;
+      const shipping = afterDiscount >= 15000 ? 0 : 350;
+      const total = afterDiscount + shipping;
+
+      container.innerHTML = `
+        <div class="cart-layout">
+          <div class="cart-items-container" id="cart-items-list"></div>
+          <div class="summary-card">
+            <h2 class="summary-title">Order Summary</h2>
+            <div class="promo-row">
+              <input type="text" id="promo-input" placeholder="Promo code (KASHA10)" value="${appliedPromoLabel ? appliedPromoLabel.split(' ')[0] : ''}" />
+              <button type="button" class="btn-apply" onclick="applyPromoCode()">Apply</button>
+            </div>
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span>${formatPKR(subtotal)}</span>
+            </div>
+            ${discount > 0 ? `<div class="summary-line" style="color:#1e6b38; font-weight:600;"><span>Discount (${appliedPromoLabel})</span><span>− ${formatPKR(discount)}</span></div>` : ""}
+            <div class="summary-line">
+              <span>Delivery (Free over PKR 15,000)</span>
+              <span>${shipping === 0 ? "FREE" : formatPKR(shipping)}</span>
+            </div>
+            <div class="summary-total">
+              <span>Total Payable</span>
+              <span>${formatPKR(total)}</span>
+            </div>
+
+            <div style="margin-top:18px; border-top:1px solid var(--border-color); padding-top:16px;">
+              <input type="text" id="delivery-city" class="checkout-input" placeholder="City (e.g., Islamabad, Lahore, Karachi)" required />
+              <input type="text" id="delivery-address" class="checkout-input" placeholder="Street / House Delivery Address" required />
+              <select id="payment-method" class="checkout-input">
+                <option value="Cash on Delivery (COD)">Payment: Cash on Delivery (COD)</option>
+                <option value="JazzCash / EasyPaisa">Payment: JazzCash / EasyPaisa</option>
+                <option value="Debit / Credit Card">Payment: Debit / Credit Card</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn-checkout" onclick="completeOrder(${total})">Confirm Order</button>
+          </div>
+        </div>
+      `;
+
+      const listEl = document.getElementById("cart-items-list");
+      cart.forEach((item, idx) => {
+        const qty = Number(item.qty) || 1;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const imgBox = document.createElement("div");
+        imgBox.className = "item-img-box";
+        const img = document.createElement("img");
+        applySafeImage(img, item.image, item.name, item.category);
+        imgBox.appendChild(img);
+
+        const details = document.createElement("div");
+        details.className = "item-details";
+
+        const cat = document.createElement("span");
+        cat.className = "item-category";
+        cat.textContent = item.category;
+
+        const name = document.createElement("h3");
+        name.className = "item-name";
+        name.textContent = item.name;
+
+        const price = document.createElement("div");
+        price.className = "item-price";
+        price.textContent = `${formatPKR(item.price)} each · Line: ${formatPKR(item.price * qty)}`;
+
+        const controls = document.createElement("div");
+        controls.className = "qty-controls";
+
+        const decBtn = document.createElement("button");
+        decBtn.type = "button";
+        decBtn.className = "qty-btn";
+        decBtn.textContent = "−";
+        decBtn.addEventListener("click", () => changeQty(idx, -1));
+
+        const qtySpan = document.createElement("span");
+        qtySpan.style.cssText = "min-width:24px; text-align:center; font-weight:600;";
+        qtySpan.textContent = String(qty);
+
+        const incBtn = document.createElement("button");
+        incBtn.type = "button";
+        incBtn.className = "qty-btn";
+        incBtn.textContent = "+";
+        incBtn.addEventListener("click", () => changeQty(idx, 1));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-remove";
+        delBtn.textContent = "Remove";
+        delBtn.addEventListener("click", () => removeCartItem(idx));
+
+        controls.append(decBtn, qtySpan, incBtn, delBtn);
+        details.append(cat, name, price, controls);
+        row.append(imgBox, details);
+        listEl.appendChild(row);
+      });
+    }
+
+    function completeOrder(finalTotal) {
+      const statusEl = document.getElementById("checkout-status");
+      const user = getCurrentUser();
+      statusEl.style.display = "block";
+
+      if (!user) {
+        statusEl.style.background = "#fff1f1";
+        statusEl.style.color = "#c94a4a";
+        statusEl.textContent = "Please sign in on the Account page first to place your order.";
+        return;
+      }
+
+      const city = document.getElementById("delivery-city").value.trim();
+      const address = document.getElementById("delivery-address").value.trim();
+      const payment = document.getElementById("payment-method").value;
+
+      if (!city || !address) {
+        statusEl.style.background = "#fff1f1";
+        statusEl.style.color = "#c94a4a";
+        statusEl.textContent = "Please enter your delivery city and street address.";
+        return;
+      }
+
+      const cart = getCart();
+      const orderId = `SE-${Math.floor(100000 + Math.random() * 900000)}`;
+      saveOrderRecord({
+        orderId,
+        date: new Date().toLocaleDateString("en-PK", { year: "numeric", month: "short", day: "numeric" }),
+        customer: user.name,
+        city,
+        address,
+        payment,
+        total: finalTotal,
+        itemsCount: getCartItemCount(cart)
+      });
+
+      saveCart([]);
+      appliedDiscountRate = 0;
+      appliedPromoLabel = "";
+      statusEl.style.background = "#eef9f1";
+      statusEl.style.color = "#1e6b38";
+      statusEl.textContent = `Order #${orderId} confirmed (${formatPKR(finalTotal)} via ${payment}) for ${city}. View it anytime in your Account dashboard.`;
+      renderFullCart();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderFullCart);
+  </script>
+</body>
+</html>
